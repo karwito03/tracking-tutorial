@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Tutorial & Tracking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="toggle" onclick="toggleDark()">🌙</div>
+
+<nav class="navbar">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="blog.html" class="active">BLOG</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- HEADER BLOG (LETANYA DI SINI) -->
+    <header class="card">
+        <h2>📚 Blog & Tutorial</h2>
+        <p>Kumpulan artikel dan video seputar tracking dan pemetaan.</p>
+    </header>
+
+    <!-- POST CARD -->
+    <article class="card">
+        <a href="post.html" class="card-link">
+            <img src="cara-ambil-track-locus.png" alt="Cara Mengambil Track Locus">
+            <h2>Cara Mengambil Track Menggunakan Locus</h2>
+            <p>Tutorial merekam jalur tracking menggunakan smartphone.</p>
+        </a>
+    </article>
+
+    <article class="card">
+        <a href="post.html" class="card-link">
+            <img src="Logo Cover.png" alt="Manajemen Data GPX">
+            <h2>Manajemen Data GPX</h2>
+            <p>Cara mengelola, menyimpan, dan membagikan file GPX.</p>
+        </a>
+    </article>
+
+</main>
+
+<footer class="footer">
+    Daftar Artikel
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<script src="script.js"></script>
+
+<!-- HEADER BLOG -->
+<header class="card">
+    <h2>📚 Blog & Tutorial</h2>
+    <p>Kumpulan artikel dan video seputar tracking dan pemetaan.</p>
+</header>
+
+<!-- SEARCH -->
+<input 
+    type="text"
+    id="searchInput"
+    class="search"
+    placeholder="🔍 Cari artikel...">
+
+<!-- TAG / KATEGORI -->
+<div class="tags">
+    <button onclick="renderPosts(posts)">Semua</button>
+    <button onclick="renderPosts(posts.filter(p => p.category==='Tutorial'))">
+        Tutorial
+    </button>
+    <button onclick="renderPosts(posts.filter(p => p.category==='Data'))">
+        Data
+    </button>
+</div>
+
+<!-- LIST POST -->
+<div id="postList"></div>
+
+<!-- STATISTIK -->
+<section class="card">
+    <h2>📊 Statistik Blog</h2>
+    <p>📝 Artikel: <strong id="totalPost"></strong></p>
+    <p>🏷️ Kategori: <strong id="totalCat"></strong></p>
+</section>

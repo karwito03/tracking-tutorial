@@ -1,0 +1,272 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   THEME VARIABLES
+========================= */
+/* LIGHT MODE */
+:root {
+    --bg: #f3f6f9;
+    --nav: #1e3a8a;
+    --card: #ffffff;
+    --text: #1f2937;
+    --footer: #1e293b;
+    --accent: #2563eb;
+}
+
+/* DARK MODE */
+body.dark {
+    --bg: #121212;
+    --nav: #1f1f1f;
+    --card: #1e1e1e;
+    --text: #eeeeee;
+    --footer: #000;
+    --accent: #60a5fa;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   DARK MODE TOGGLE
+========================= */
+.toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 100;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px;
+    background: var(--nav);
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.navbar a.active {
+    background: var(--accent);
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.main {
+    flex: 1;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+}
+
+/* LINK WRAP */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* =========================
+   IMAGE & THUMBNAIL
+========================= */
+.card img,
+.video-thumb {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   CARD TEXT
+========================= */
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* =========================
+   VIDEO CARD & PLAY ICON
+========================= */
+.video-card {
+    position: relative;
+    text-align: center;
+}
+
+.video-thumb {
+    cursor: pointer;
+}
+
+.video-card::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 64px;
+    height: 64px;
+    font-size: 30px;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+/* =========================
+   BLOG LIST
+========================= */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.list a {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--card);
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.list a:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* =========================
+   POST PAGE
+========================= */
+.post {
+    max-width: 720px;
+    margin: auto;
+}
+
+.post-thumb {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+/* =========================
+   VIDEO GRID
+========================= */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+.search {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: none;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* =========================
+   TAGS
+========================= */
+.tags {
+    margin-bottom: 20px;
+}
+
+.tags button {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: none;
+    margin: 4px;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+}
+
+.tags button:hover {
+    opacity: 0.85;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    background: var(--footer);
+    text-align: center;
+    padding: 14px;
+    color: #fff;
+    font-size: 13px;
+}
